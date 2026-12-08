@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a change or a new feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like RTS-CE to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why? What machine or job is it for?
+  - type: dropdown
+    id: board
+    attributes:
+      label: Board
+      multiple: true
+      options: [RTS-1, RTS-2]

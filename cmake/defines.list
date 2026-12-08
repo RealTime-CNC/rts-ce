@@ -1,0 +1,54 @@
+# defines.list - compile definitions for the RTS-CE image, one per line (NAME or NAME=VALUE).
+# Read by CMakeLists.txt and scripts/build.sh.
+
+# MCU / HAL
+STM32F401xC
+USE_HAL_DRIVER
+USE_FULL_LL_DRIVER
+HSE_VALUE=8000000
+# Vector table at the start of flash (0x08000000); the image is installed over the ROM DFU bootloader.
+VECT_TAB_OFFSET=0x0
+
+# Board selection (board/boards/my_machine_map.h -> board/rts1_map.h)
+OVERRIDE_MY_MACHINE
+BOARD_MY_MACHINE
+
+# Machine configuration
+N_AXIS=4
+# Dual-motor Y gantry: Y2 on driver 3 (grblHAL motor 4)
+Y_GANGED=1
+# Square the Y gantry when homing (RTS-2: two Y switches; RTS-1: two Y stall signals)
+Y_AUTO_SQUARE=1
+CONTROL_ENABLE=0
+# Probe and tool setter are on the TCA9555 expander: board/rts_io.c registers them with the core,
+# so the driver's own (MCU pin) probe input is off
+PROBE_ENABLE=0
+# Expander interrupt (IO_INT, PB4)
+I2C_STROBE_ENABLE=1
+# Console: USB CDC through TinyUSB (board/usb/usb_cdc.c provides usbInit())
+USB_SERIAL_CDC=1
+# Settings in the 24CW1280 EEPROM through grblHAL's EEPROM plugin in 32 Kbit mode (32-byte pages,
+# 4 KB); board/eeprom_rts.c maps it to EEPROM 0x2000-0x2FFF, clear of the RTS stock firmware's data
+EEPROM_ENABLE=32
+# Spindles: PWM (PA0), on/off on expander OUT0 and the Redline VFD (Modbus RTU), the last two in
+# board/spindles.c (Redline as grblHAL's custom spindle id 30). $395 selects the active one.
+# SPINDLE_ENABLE = (1<<SPINDLE_PWM0_NODIR)|(1<<SPINDLE_MY_SPINDLE)
+SPINDLE_ENABLE=0x40001000
+N_SPINDLE=3
+# Modbus RTU on USART1 / RS-485 for the VFD; grblHAL's VFD framework (plugins/spindle/vfd/spindle.c)
+VFD_ENABLE=1
+# Modbus baud rate index: 2 = 9600
+DEFAULT_MODBUS_STREAM_BAUD=2
+
+
+# USB device IDs
+RTSCE_USB_VID=0x0483
+RTSCE_USB_PID=0x5740
+
+# Firmware version, reported by $I
+RTSCE_VERSION_MAJOR=1
+RTSCE_VERSION_MINOR=0
+RTSCE_VERSION_PATCH=0
+
+# Licence guards - must stay 0 (see THIRD_PARTY_NOTICES.md)
+NGC_EXPRESSIONS_ENABLE=0

@@ -1,0 +1,13 @@
+# includes.list - include directories, in search order. Read by CMakeLists.txt and scripts/build.sh.
+# board/ must come before driver/ so board/boards/my_machine_map.h is found.
+board/system
+board
+board/usb
+third_party/tinyusb/src
+driver/Inc
+driver
+.
+plugins
+driver/Drivers/STM32F4xx_HAL_Driver/Inc
+driver/Drivers/CMSIS/Device/ST/STM32F4xx/Include
+driver/Drivers/CMSIS/Include

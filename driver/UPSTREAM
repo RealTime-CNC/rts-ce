@@ -1,0 +1,3 @@
+upstream: https://github.com/grblHAL/STM32F4xx.git
+commit: 2e9de190612d6d8bad4ed031d4602b6da6cf2de1
+imported-by: scripts/import_driver.sh

@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in RTS-CE doesn't work as it should
+labels: [bug]
+body:
+  - type: dropdown
+    id: board
+    attributes:
+      label: Board
+      options: [RTS-1, RTS-2]
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: "$I output"
+      description: Send `$I` from your sender or a terminal and paste the reply.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: sender
+    attributes:
+      label: G-code sender and version
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the commands or G-code, and any settings you changed (`$$` output helps).
+    validations:
+      required: true

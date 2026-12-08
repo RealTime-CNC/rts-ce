@@ -1,0 +1,7 @@
+# board-rts1.list - extra compile definitions for the RTS-1 image (SPI DRV8452 drivers, no switches).
+# Read by CMakeLists.txt and scripts/build.sh after defines.list.
+RTS_BOARD=1
+# Placeholder limit inputs (unused pins with pull-ups): invert so they read "not triggered"
+DEFAULT_LIMIT_SIGNALS_INVERT_MASK=15
+# Sensorless homing needs run-up to arm stall detection before the stop: pull off 3 mm, not 1
+DEFAULT_HOMING_PULLOFF=3.0f

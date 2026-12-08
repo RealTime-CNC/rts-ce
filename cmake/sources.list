@@ -1,0 +1,136 @@
+# sources.list - every source file linked into the RTS-CE image, one per line, relative to the repo root.
+# Read by CMakeLists.txt and scripts/build.sh. Anything not listed here is NOT built.
+# Licence-review every addition (THIRD_PARTY_NOTICES.md, scripts/licence_scan.py). Excluded on purpose:
+#   grbl/ngc_expr.c  - LinuxCNC-derived, 'GPL Version 2' notice (NGC_EXPRESSIONS_ENABLE=0)
+#   grbl/kinematics/ - not used; rtcp_ac.c has no licence notice
+#   driver/Src/usb_serial.c - written against the ST USB Device Library (SLA0044); replaced by board/usb/usb_cdc.c
+#   driver/Src/flash.c - flash NVS; RTS-CE stores settings in the I2C EEPROM (plugins/eeprom)
+#   driver/Src/i2c.c (and the ST HAL I2C module) - replaced by board/i2c_rts.c, a small blocking I2C1 master
+
+# grblHAL core
+grbl/alarms.c
+grbl/canbus.c
+grbl/coolant_control.c
+grbl/crc.c
+grbl/crossbar.c
+grbl/encoders.c
+grbl/errors.c
+grbl/fs_device.c
+grbl/fs_embedded.c
+grbl/fs_ram.c
+grbl/gcode.c
+grbl/grbllib.c
+grbl/ioports.c
+grbl/machine_limits.c
+grbl/messages.c
+grbl/modbus.c
+grbl/modbus_rtu.c
+grbl/motion_control.c
+grbl/my_plugin.c
+grbl/ngc_flowctrl.c
+grbl/ngc_params.c
+grbl/nuts_bolts.c
+grbl/nvs_buffer.c
+grbl/override.c
+grbl/pid.c
+grbl/planner.c
+grbl/probe.c
+grbl/protocol.c
+grbl/regex.c
+grbl/report.c
+grbl/settings.c
+grbl/sleep.c
+grbl/spindle_control.c
+grbl/state_machine.c
+grbl/stepper.c
+grbl/stepper2.c
+grbl/stream.c
+grbl/stream_file.c
+grbl/stream_json.c
+grbl/stream_passthru.c
+grbl/strutils.c
+grbl/system.c
+grbl/tool_change.c
+grbl/utf8.c
+grbl/vfs.c
+
+# grblHAL STM32F4xx driver (trimmed import)
+driver/Src/driver.c
+driver/Src/driver_spindles.c
+driver/Src/encoders.c
+driver/Src/ioports.c
+driver/Src/ioports_analog.c
+driver/Src/main.c
+driver/Src/pwm.c
+driver/Src/serial.c
+driver/Src/spi.c
+driver/Src/syscalls.c
+driver/Src/sysmem.c
+driver/Src/system_stm32f4xx.c
+driver/Src/timers.c
+driver/Startup/startup_stm32f401ccux.s
+
+# ST HAL/LL (BSD-3-Clause)
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc_ex.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dac.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dac_ex.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_eth.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ex.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash_ramfunc.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_fmpi2c.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_fmpi2c_ex.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2s.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2s_ex.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_mmc.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pcd.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pcd_ex.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rtc.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rtc_ex.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_sd.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_adc.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_sdmmc.c
+driver/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_usb.c
+
+# grblHAL spindle plugin (unmodified): VFD framework. (select.c is not built: the core's $395
+# chooses the active spindle; board/spindles.c provides an empty spindle_select_init().)
+plugins/spindle/vfd/spindle.c
+
+# grblHAL EEPROM plugin (unmodified)
+plugins/eeprom/eeprom_24AAxxx.c
+
+# RTS-CE board code (GPLv3+)
+board/system/stm32f4xx_it.c
+board/system/stm32f4xx_hal_msp.c
+board/i2c_rts.c
+board/eeprom_rts.c
+board/spindles.c
+board/rts_io.c
+board/drv8452.c
+board/board.c
+board/usb/usb_cdc.c
+board/usb/usb_descriptors.c
+
+# TinyUSB (MIT): device stack, CDC class, Synopsys DWC2 port
+third_party/tinyusb/src/tusb.c
+third_party/tinyusb/src/common/tusb_fifo.c
+third_party/tinyusb/src/device/usbd.c
+third_party/tinyusb/src/class/cdc/cdc_device.c
+third_party/tinyusb/src/portable/synopsys/dwc2/dcd_dwc2.c
+third_party/tinyusb/src/portable/synopsys/dwc2/dwc2_common.c

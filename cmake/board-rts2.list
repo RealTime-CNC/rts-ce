@@ -1,0 +1,7 @@
+# board-rts2.list - extra compile definitions for the RTS-2 image (step/dir drivers, home switches).
+# Read by CMakeLists.txt and scripts/build.sh after defines.list.
+RTS_BOARD=2
+# X, Y (both motors) and Z switches are active high; the A switch is active low: invert A (bit 3)
+DEFAULT_LIMIT_SIGNALS_INVERT_MASK=8
+# The switch inputs are driven by the board; no MCU pull-ups
+DEFAULT_LIMIT_SIGNALS_PULLUP_DISABLE_MASK=15

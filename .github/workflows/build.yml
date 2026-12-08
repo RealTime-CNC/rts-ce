@@ -1,0 +1,63 @@
+# Build both boards in the pinned image, check reproducibility, licences and sign-offs.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Build image
+        run: docker build -t rts-ce-build docker/
+
+      - name: Build both boards and the release files
+        run: docker run --rm -v "$PWD":/src -w /src rts-ce-build sh scripts/release.sh out/release
+
+      - name: Reproducibility (second build in a fresh copy at another path)
+        run: |
+          mkdir -p "$RUNNER_TEMP/repro"
+          git ls-files -z --recurse-submodules | tar --null -T - -cf - | tar -xf - -C "$RUNNER_TEMP/repro"
+          cp -a .git "$RUNNER_TEMP/repro/"
+          docker run --rm -e ALLOW_DIRTY=1 -v "$RUNNER_TEMP/repro":/elsewhere/rts-ce -w /elsewhere/rts-ce \
+              rts-ce-build sh scripts/release.sh out/release
+          diff out/release/SHA256SUMS "$RUNNER_TEMP/repro/out/release/SHA256SUMS"
+          echo "Reproducible: both builds match"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rts-ce-${{ github.sha }}
+          path: out/release/
+          if-no-files-found: error
+
+  dco:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Every commit is signed off by its author (DCO)
+        run: |
+          fail=0
+          for c in $(git rev-list --no-merges "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"); do
+              email=$(git log -1 --format=%ae "$c")
+              if git log -1 --format=%B "$c" | grep -qiE "^Signed-off-by: .+ <$(printf '%s' "$email" | sed 's/[.[\*^$/]/\\&/g')>\s*$"; then
+                  echo "ok      $(git log -1 --format='%h %s' "$c")"
+              else
+                  echo "::error::$(git log -1 --format='%h %s' "$c") has no Signed-off-by for $email"
+                  fail=1
+              fi
+          done
+          if [ "$fail" = 1 ]; then echo "Sign off with 'git commit -s' (see CONTRIBUTING.md)."; exit 1; fi
